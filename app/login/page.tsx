@@ -1,4 +1,4 @@
 import type {Metadata} from 'next';
-import {LoginForm} from '@/components/login-form';
-export const metadata:Metadata={title:'Request member access',robots:{index:false,follow:false}};
-export default function Login(){return <section className="section shell"><div className="section-head"><span className="eyebrow">Member access</span><h1>Request access by email.</h1><p className="muted">Accounts and secure sign-in are not available in the Google Sheets setup. This form records an access request only; do not send passwords or payment details.</p></div><LoginForm/></section>}
+import Link from 'next/link';
+export const metadata:Metadata={title:'Member access',robots:{index:false,follow:false}};
+export default function Login(){return <section className="section shell"><span className="eyebrow">Member access</span><h1>Member access is being set up</h1><p className="notice">Private member sign-in and course delivery are not available yet. Register interest by email or WhatsApp.</p><div className="actions"><a className="button" href="mailto:hello@tradewithjoreem.com">Email Joreem</a><a className="button secondary" href="https://wa.me/256756434145" rel="noopener noreferrer">WhatsApp</a></div><p><Link href="/">Back to home</Link></p></section>}

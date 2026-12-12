@@ -1,46 +1,33 @@
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-const root = process.cwd();
-const output = path.join(root, 'dist');
-await rm(output, { recursive: true, force: true });
-await mkdir(output, { recursive: true });
+const root=process.cwd();
+const dist=path.join(root,'dist');
+const publicRoot=path.join(root,'public');
+await rm(dist,{recursive:true,force:true});
+await mkdir(dist,{recursive:true});
+const homepage=await readFile(path.join(root,'index.html'),'utf8');
+await writeFile(path.join(dist,'index.html'),homepage);
 
-const entries = await readdir(root, { withFileTypes: true });
-const htmlFiles = entries.filter((entry) => entry.isFile() && entry.name.endsWith('.html')).map((entry) => entry.name);
-for (const name of htmlFiles) {
-  let html = await readFile(path.join(root, name), 'utf8');
-  // Remove the full-width promotional strip from every legacy marketing page.
-  html = html.replace(/<div class="promo-bar" id="promoBar">[\s\S]*?<\/div>/g, '');
-  html = html.replace(/onsubmit="event\.preventDefault\(\);\s*this\.reset\(\);\s*alert\('Subscribed! Market notes land in your inbox every Monday\.'\);"/g, 'data-sheet-form="Newsletter"');
-  html = html.replace('<form id="contactForm" novalidate="">', '<form id="contactForm" data-sheet-form="ContactRequests" novalidate="">');
-  html = html.replace(/<script src="\/js\/site\.8c3481c7aeea\.min\.js"><\/script>/g, '<script src="/js/site.8c3481c7aeea.min.js"></script><script src="/js/sheets-forms.js" defer></script>');
-  if (name === 'login.html') {
-    html = html.replace(/<form id="loginForm"[\s\S]*?<\/form>/, '<form id="loginForm" data-sheet-form="AccessRequests"><div class="mb-3"><label class="form-label" for="accessName">Name</label><input class="form-control" id="accessName" name="name" required maxlength="100"></div><div class="mb-3"><label class="form-label" for="accessEmail">Google Drive email</label><input class="form-control" id="accessEmail" name="email" type="email" required maxlength="254"></div><div class="mb-3"><label class="form-label" for="accessReason">What access do you need?</label><textarea class="form-control" id="accessReason" name="reason" rows="3" maxlength="1000"></textarea></div><button class="btn btn-primary w-100 py-3" type="submit">Request access</button></form>');
-    html = html.replace(/<h2 class="mb-1 h3" style="color:#fff;">Member Login<\/h2>/, '<h2 class="mb-1 h3" style="color:#fff;">Request member access</h2>');
-    html = html.replace(/Welcome back to your trading room\./, 'Member access is managed through the Big Deal Google Drive. Request access here.');
-  }
-  await writeFile(path.join(output, name), html);
+// The root HTML is the retained Monoline-template homepage. Do not publish the
+// superseded standalone HTML pages or their unused photography and commerce assets.
+for(const name of ['assets','css','img','js','lib','presentations','legacy-site']){
+  await rm(path.join(publicRoot,name),{recursive:true,force:true});
 }
-
-for (const name of ['assets', 'css', 'img', 'js', 'lib', 'presentations']) {
-  await cp(path.join(root, name), path.join(output, name), { recursive: true, force: true });
+await mkdir(publicRoot,{recursive:true});
+await mkdir(path.join(publicRoot,'assets/fonts'),{recursive:true});
+await mkdir(path.join(publicRoot,'assets/vendor'),{recursive:true});
+await mkdir(path.join(publicRoot,'lib/bootstrap'),{recursive:true});
+await mkdir(path.join(publicRoot,'js'),{recursive:true});
+await mkdir(path.join(publicRoot,'css'),{recursive:true});
+await cp(path.join(root,'assets/fonts'),path.join(publicRoot,'assets/fonts'),{recursive:true});
+for(const vendor of ['bootstrap-icons','fontawesome']){
+  await cp(path.join(root,'assets/vendor',vendor),path.join(publicRoot,'assets/vendor',vendor),{recursive:true});
 }
-for (const name of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.svg']) {
-  try { await cp(path.join(root, name), path.join(output, name)); } catch { /* optional public file */ }
+for(const stylesheet of ['site.01b921b36a10.min.css','elearn-theme.css','site-tools.css']){
+  await cp(path.join(root,'css',stylesheet),path.join(publicRoot,'css',stylesheet));
 }
-await cp(path.join(root, 'js', 'sheets-forms.js'), path.join(output, 'js', 'sheets-forms.js'));
-const publicRoot = path.join(root, 'public');
-// Legacy HTML references assets from the site root (for example /css/... and /img/...).
-// Copy those same files into Next.js' public root as well as legacy-site/ so Vercel
-// serves them at the URLs used by the original pages.
-for (const name of ['assets', 'css', 'img', 'js', 'lib', 'presentations']) {
-  await cp(path.join(root, name), path.join(publicRoot, name), { recursive: true, force: true });
-}
-for (const name of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.svg']) {
-  try { await cp(path.join(root, name), path.join(publicRoot, name), { force: true }); } catch { /* optional public file */ }
-}
-const nextPublic = path.join(publicRoot, 'legacy-site');
-await rm(nextPublic, { recursive: true, force: true });
-await cp(output, nextPublic, { recursive: true });
-console.log(`Prepared previous static website (${htmlFiles.length} HTML pages) in dist/ and public/legacy-site/`);
+await cp(path.join(root,'lib/bootstrap/bootstrap.bundle.min.js'),path.join(publicRoot,'lib/bootstrap/bootstrap.bundle.min.js'));
+await cp(path.join(root,'node_modules/lenis/dist/lenis.min.js'),path.join(publicRoot,'js/lenis.min.js'));
+await cp(path.join(root,'js/site-tools.js'),path.join(publicRoot,'js/site-tools.js'));
+console.log('Prepared the simplified Monoline homepage and its required local template assets.');

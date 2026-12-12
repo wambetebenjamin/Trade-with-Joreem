@@ -95,7 +95,7 @@ body.monoline-site {
 .monoline-site .footer .brand-name,.monoline-site .footer h2,.monoline-site .footer h3,.monoline-site .footer h4,.monoline-site .footer p,.monoline-site .footer a { color: #fff; }
 .monoline-site .pulse-dot,.monoline-site .live::before { animation: none !important; }
 @media (min-width: 992px) {
- .monoline-site .hero.hero-center { background-image: linear-gradient(90deg,#fff 0%,#fff 44%,rgba(255,255,255,.94) 53%,rgba(255,255,255,.1) 100%),url('../img/hero.webp'); background-repeat: no-repeat; background-size: 100% 100%, 51% auto; background-position: center, right 25%; }
+ .monoline-site .hero.hero-center { background-image: linear-gradient(90deg,#fff 0%,#fff 44%,rgba(255,255,255,.94) 53%,rgba(255,255,255,.1) 100%),url('/images/learning-workspace.jpg'); background-repeat: no-repeat; background-size: 100% 100%, 51% auto; background-position: center, right 25%; }
 }
 @media (max-width: 767px) {
  .monoline-site .hero.hero-center { min-height: auto; padding: 66px 0 126px; text-align: center; background-image: none; }
