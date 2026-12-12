@@ -34,4 +34,5 @@ for(const stylesheet of ['site.01b921b36a10.min.css','elearn-theme.css','site-to
 await cp(path.join(root,'lib/bootstrap/bootstrap.bundle.min.js'),path.join(publicRoot,'lib/bootstrap/bootstrap.bundle.min.js'));
 await cp(path.join(root,'node_modules/lenis/dist/lenis.min.js'),path.join(publicRoot,'js/lenis.min.js'));
 await cp(path.join(root,'js/site-tools.js'),path.join(publicRoot,'js/site-tools.js'));
+await cp(path.join(root,'js/hero-visuals.js'),path.join(publicRoot,'js/hero-visuals.js'));
 console.log('Prepared the simplified Monoline homepage and its required local template assets.');
