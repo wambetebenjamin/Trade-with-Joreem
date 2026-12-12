@@ -1,0 +1,80 @@
+/* Restore more of the template's image-led composition for the home page. */
+body.elearn-style.monoline-site .hero.hero-center {
+  min-height: min(700px, calc(100svh - 72px));
+  display: flex;
+  align-items: center;
+  padding: clamp(72px, 10vw, 132px) 0;
+  background-image: linear-gradient(90deg, rgba(8, 15, 28, .94) 0%, rgba(8, 15, 28, .82) 46%, rgba(8, 15, 28, .2) 100%), url('/images/pexels-laptop-trading-chart.jpg') !important;
+  background-position: center, 63% 45%;
+  background-size: cover;
+}
+body.elearn-style.monoline-site .hero.hero-center h1 { color: #fff; }
+body.elearn-style.monoline-site .hero.hero-center .hero-lead { color: rgba(255,255,255,.86); }
+body.elearn-style.monoline-site .hero.hero-center .hero-kicker { color: #fff; background: rgba(255,102,0,.88); }
+body.elearn-style.monoline-site .hero.hero-center .gold { color: #ff963d; }
+.home-learning { position: relative; overflow: hidden; }
+.home-learning .section-title { max-width: 720px; }
+.home-learning .section-kicker { letter-spacing: .16em; }
+.learning-visuals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  margin: 38px 0 34px;
+}
+.learning-visual {
+  position: relative;
+  min-width: 0;
+  min-height: 315px;
+  margin: 0;
+  overflow: hidden;
+  background: #101a2b;
+  isolation: isolate;
+}
+.learning-visual::after {
+  position: absolute;
+  z-index: 0;
+  inset: 25% 0 0;
+  content: "";
+  background: linear-gradient(180deg, transparent, rgba(7, 13, 24, .94));
+}
+.learning-visual img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.learning-visual:hover img { transform: scale(1.045); }
+.learning-visual figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  display: grid;
+  gap: 5px;
+  color: #fff;
+}
+.learning-visual figcaption span { color: #ff963d; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.learning-visual figcaption strong { color: #fff; font-family: Oswald, "Arial Narrow", sans-serif; font-size: 25px; font-weight: 500; }
+.learning-visual figcaption small { color: rgba(255,255,255,.78); font-size: 13px; }
+.home-learning .hero-cta-row { gap: 14px; }
+.home-learning .btn-outline-light { border: 1px solid rgba(27,32,50,.34) !important; }
+@media (max-width: 767px) {
+  body.elearn-style.monoline-site .hero.hero-center {
+    min-height: 560px;
+    padding: 72px 0 84px;
+    text-align: left;
+    background-image: linear-gradient(90deg, rgba(8,15,28,.91), rgba(8,15,28,.56)), url('/images/pexels-laptop-trading-chart.jpg') !important;
+    background-position: center, 58% center;
+  }
+  body.elearn-style.monoline-site .hero.hero-center .hero-kicker { margin-left: 0; }
+  body.elearn-style.monoline-site .hero.hero-center .hero-cta-row { justify-content: flex-start; }
+  .learning-visuals { grid-template-columns: 1fr; gap: 14px; margin: 28px 0; }
+  .learning-visual { min-height: 265px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-visual img { transition: none; }
+}
