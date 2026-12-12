@@ -13,7 +13,7 @@ body{background:#fff;color:#6c6a74;font-family:Poppins,Montserrat,Arial,sans-ser
 .brand{color:#ff6600}.brand span{color:#2c2b31}.nav nav{color:#2c2b31}.nav nav a:hover,.footer a:hover{color:#ff6600}
 .button{background:#ff6600;border-color:#ff6600;color:#fff;border-radius:3px}.button:hover{background:#ed5c00;color:#fff;border-color:#ed5c00}
 .button.secondary{color:#2c2b31;border-color:#2c2b31;background:transparent}.button.secondary:hover{background:#2c2b31;color:#fff}
-.hero{background:linear-gradient(90deg,rgba(25,25,31,.88),rgba(25,25,31,.50)),url('/img/elearn-hero.jpg') center/cover no-repeat;color:#fff}
+.hero{background:linear-gradient(90deg,rgba(25,25,31,.88),rgba(25,25,31,.50)),url('/images/learning-workspace.jpg') center/cover no-repeat;color:#fff}
 .hero h1{color:#fff}.hero .lead{color:#f4f2f3}.eyebrow,.tag{color:#ff6600}
 .section.alt{background:#f7f7f8}.section h2,.open-panel h3{color:#2c2b31}
 .open-panel{border:1px solid #e8e7ea;border-radius:4px;background:#fff;padding:24px;box-shadow:0 8px 24px rgba(37,31,26,.045)}

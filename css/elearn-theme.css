@@ -1,4 +1,4 @@
-/* Trade with Joreem — visual adaptation of the supplied Elearn template.
+/* Trade with Joreem, visual adaptation of the supplied Elearn template.
    Preserve the site's existing copy, page sections, forms, and behavior. */
 body.elearn-style {
   --elearn-orange: #ff6600;
@@ -36,7 +36,7 @@ body.elearn-style .btn-outline-light { color: var(--elearn-ink) !important; bord
 body.elearn-style .btn-outline-light:hover { color: #fff !important; background: var(--elearn-ink) !important; }
 body.elearn-style .hero.hero-center {
   min-height: min(500px, 68vh); padding: 56px 0 44px; text-align: left; justify-content: flex-start;
-  background: linear-gradient(90deg,rgba(18,19,25,.88) 0%,rgba(18,19,25,.72) 52%,rgba(18,19,25,.22) 100%),url('/img/elearn-hero.jpg') center 48%/cover no-repeat;
+  background: linear-gradient(90deg,rgba(18,19,25,.88) 0%,rgba(18,19,25,.72) 52%,rgba(18,19,25,.22) 100%),url('/images/learning-workspace.jpg') center 48%/cover no-repeat;
 }
 body.elearn-style .hero.hero-center .container { max-width: 1200px; }
 body.elearn-style .hero.hero-center .wow { max-width: 690px; }
