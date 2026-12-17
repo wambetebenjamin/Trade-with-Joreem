@@ -241,7 +241,7 @@ def schema_for(filename: str, soup: BeautifulSoup, canonical: str, title: str, d
         "url": absolute("/"),
         "logo": {"@type": "ImageObject", "url": absolute("/img/trade-with-joreem-logo.png"), "width": 512, "height": 512},
         "image": absolute("/img/trade-with-joreem-social.jpg"),
-        "email": "hello@tradewithjoreem.com",
+        "email": "opiojoreem@gmail.com",
         "founder": {"@id": person_id},
         "sameAs": ["https://t.me/tradewithjoreem"],
     }
@@ -296,7 +296,7 @@ def schema_for(filename: str, soup: BeautifulSoup, canonical: str, title: str, d
         organization["contactPoint"] = {
             "@type": "ContactPoint",
             "contactType": "customer support",
-            "email": "hello@tradewithjoreem.com",
+            "email": "opiojoreem@gmail.com",
             "url": canonical,
             "availableLanguage": "English",
         }
@@ -811,7 +811,7 @@ def write_discovery_files() -> None:
         "## Important context",
         "- Trade with Joreem provides education, not personalized financial advice or guaranteed returns.",
         "- Trading Forex, crypto and stocks involves substantial risk of loss.",
-        "- Support: hello@tradewithjoreem.com and https://t.me/tradewithjoreem",
+        "- Support: opiojoreem@gmail.com and https://t.me/tradewithjoreem",
         f"- Canonical website: {absolute('/')}",
         "",
     ]
