@@ -3,7 +3,7 @@
 Design source selected from the user's clarification: `monoline-v1.0.0.zip`, matching the Monoline CSS and static template already incorporated in this repository. Preserve the template's visual system; do not introduce a new design system.
 
 ## Retain
-- Brand name and stated contact channels: Trade with Joreem, hello@tradewithjoreem.com, +256 756 434 145, Telegram https://t.me/tradewithjoreem, Kampala, Uganda.
+- Brand name and stated contact channels: Trade with Joreem, opiojoreem@gmail.com, +256 756 434 145, Telegram https://t.me/tradewithjoreem, Kampala, Uganda.
 - Plain descriptions of financial education and mentorship across Forex, crypto and stocks/indices.
 - Risk, privacy and terms information.
 - Navigation, contact paths, and clear inquiry actions.

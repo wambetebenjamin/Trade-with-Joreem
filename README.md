@@ -4,7 +4,7 @@ Trading education and mentorship for Forex, crypto, stocks and indices, focused 
 
 ## Contact
 
-- Email: hello@tradewithjoreem.com
+- Email: opiojoreem@gmail.com
 - Phone and WhatsApp: +256 756 434 145
 - Telegram: https://t.me/tradewithjoreem
 - Location: Kampala, Uganda
